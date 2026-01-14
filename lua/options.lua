@@ -15,5 +15,9 @@ vim.opt.cursorline = true
 vim.opt.jop = 'stack'
 vim.opt.swapfile = false
 vim.opt.syntax = 'ON'
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.tags:append('tags;/')
 -- vim.opt.updatetime = 100
+
 

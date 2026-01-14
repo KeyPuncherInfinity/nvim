@@ -30,13 +30,11 @@ local lua_setup = {
 }
 
 local ts_setup = {
-    cmd = {
-         "typescript-language-server",  "--stdio"
-    },
-    filetypes = { "javascript", "javascriptreact", "javascript.jsx", "typescript", "typescriptreact", "typescript.tsx" },
-    init_options = {
-        hostInfo = "neovim",
-    },
+    root_dir = function(bufnr, on_dir)
+        local root_markers = { 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lockb', 'bun.lock' }
+        local project_root = vim.fs.root(bufnr, root_markers)
+        on_dir(project_root or vim.fn.getcwd())
+    end,
 }
 
 local gopls_setup = {
@@ -52,9 +50,15 @@ return {
     {
         "neovim/nvim-lspconfig",
         config = function()
-            require"lspconfig".lua_ls.setup(lua_setup)
-            require"lspconfig".ts_ls.setup(ts_setup)
-            require"lspconfig".gopls.setup(gopls_setup)
+
+            vim.lsp.config("lua_ls", lua_setup);
+            vim.lsp.config("ts_ls", ts_setup);
+            vim.lsp.config("gopls", gopls_setup);
+
+            vim.lsp.enable("lua_ls");
+            vim.lsp.enable("ts_ls");
+            vim.lsp.enable("gopls");
+            
 
             vim.api.nvim_create_autocmd('LspAttach', {
                 callback = function(args)
@@ -63,8 +67,10 @@ return {
             })
         end
     },
+
     {
         "hrsh7th/nvim-cmp",
+
         dependencies = {
             "neovim/nvim-lspconfig",
             "hrsh7th/cmp-nvim-lsp",
@@ -76,9 +82,11 @@ return {
             "hrsh7th/vim-vsnip",
             "hrsh7th/cmp-nvim-lsp-signature-help",
         },
+
         config = function()
             local cmp = require("cmp")
-
+            local capabilities = require('cmp_nvim_lsp').default_capabilities()
+            
             cmp.setup {
                 snippet = {
                     -- REQUIRED - you must specify a snippet engine
@@ -130,10 +138,11 @@ return {
             -- Set up lspconfig.
             -- local capabilities = require('cmp_nvim_lsp').default_capabilities()
             -- Replace <YOUR_LSP_SERVER> with each lsp server you've enabled.
-            require('lspconfig').ts_ls.setup ({
+            vim.lsp.config("ts_ls", {
                 capabilities = capabilities
             })
-            require('lspconfig').lua_ls.setup ({
+
+            vim.lsp.config("gopls", {
                 capabilities = capabilities
             })
 

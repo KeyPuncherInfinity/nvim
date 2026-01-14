@@ -11,6 +11,8 @@ return {
                "lua",
                "vimdoc",
                "javascript",
+               "typescript",
+               "tsx",
                "go",
             },
             highlight = {
@@ -24,6 +26,18 @@ return {
         config = function ()
             vim.wo.foldmethod = 'expr'
             vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+
+            -- call vim.treesitter.start() when a new .go or .js buffer is opened
+            vim.api.nvim_create_autocmd("BufEnter", {
+                pattern = {
+                    "*.*",
+                },
+                callback = function()
+                    if vim.treesitter.start then
+                        vim.treesitter.start()
+                    end
+                end,
+            })
         end
     },
     {

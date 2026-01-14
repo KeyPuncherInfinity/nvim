@@ -13,7 +13,6 @@ return {
             end,
         })
 
-
         -- Format on save for go files using gofmt
         vim.api.nvim_create_autocmd("BufWritePre", {
             group = "fmt",
@@ -23,6 +22,25 @@ return {
                 vim.cmd("Neoformat")
             end,
         })
-    end
+     
+        -- Format on save for next project files using eslint
+        vim.api.nvim_create_autocmd("BufWritePre", {
+            group = "fmt",
+            pattern = "*.tsx",
+            callback = function()
+                -- vim.cmd("undojoin | Neoformat")
+                vim.cmd("Neoformat")
+            end,
+        })
 
+        -- Format on save for lua files using stylua
+        vim.api.nvim_create_autocmd("BufWritePre", {
+            group = "fmt",
+            pattern = "*.lua",
+            callback = function()
+                -- vim.cmd("undojoin | Neoformat")
+                vim.cmd("Neoformat")
+            end,
+        })
+    end
 }
