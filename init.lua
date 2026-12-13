@@ -1,3 +1,5 @@
 require("options")
-require("config.lazy")
 require("remaps")
+
+require("config.lazy")
+require("macros")
